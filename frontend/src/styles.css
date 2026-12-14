@@ -1,37 +1,41 @@
 @import "tailwindcss";
 
+/* Raycast-inspired theme. Variable names are unchanged so existing classes keep working. */
 :root {
-  --brand-orange: #ff6600;
-  --brand-orange-hover: #e65c00;
-  --bg-primary: #ffffff;
-  --bg-secondary: #f9fafb;
+  --brand-orange: #d9363e;
+  --brand-orange-hover: #b92b33;
+  --accent-rgb: 255 99 99;
+  --bg-primary: #f7f7f8;
+  --bg-secondary: #eeeef1;
   --bg-card: #ffffff;
-  --border-color: #e5e7eb;
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
+  --border-color: #e2e2e7;
+  --text-primary: #111114;
+  --text-secondary: #55555f;
   --color-brand-dark: var(--text-primary);
   --color-brand-gray: var(--text-secondary);
   --surface-raised: #ffffff;
-  --surface-muted: #f3f4f6;
-  --surface-subtle: #f9fafb;
-  --border-subtle: #e5e7eb;
+  --surface-muted: #efeff2;
+  --surface-subtle: #f4f4f6;
+  --border-subtle: #e2e2e7;
+  --grid-line: rgb(17 17 20 / 0.045);
 }
 
 .dark {
-  --brand-orange: #ff7711;
-  --brand-orange-hover: #ff8822;
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --bg-card: #1e293b;
-  --border-color: #334155;
-  --text-primary: #f9fafb;
-  --text-secondary: #9ca3af;
+  --brand-orange: #e5484d;
+  --brand-orange-hover: #ff6363;
+  --bg-primary: #07080a;
+  --bg-secondary: #101114;
+  --bg-card: #111216;
+  --border-color: #24252b;
+  --text-primary: #f4f4f6;
+  --text-secondary: #9c9ca8;
   --color-brand-dark: var(--text-primary);
   --color-brand-gray: var(--text-secondary);
-  --surface-raised: #172033;
-  --surface-muted: #202c42;
-  --surface-subtle: #111a2b;
-  --border-subtle: #2a3850;
+  --surface-raised: #121317;
+  --surface-muted: #1a1b20;
+  --surface-subtle: #0d0e11;
+  --border-subtle: #26272e;
+  --grid-line: rgb(255 255 255 / 0.04);
 }
 
 @theme {
@@ -43,6 +47,14 @@
   --color-app-border: var(--border-color);
   --color-app-text: var(--text-primary);
   --color-app-muted: var(--text-secondary);
+  --color-orange-50: #fff0f0;
+  --color-orange-100: #ffdfe0;
+  --color-orange-200: #ffc2c4;
+  --color-orange-500: #e5484d;
+  --color-orange-600: #d9363e;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
 }
 
 body {
@@ -55,15 +67,63 @@ body {
 
 /* Covers Tailwind utilities while component styles use the same palette. */
 .dark { color-scheme: dark; }
-.dark .bg-white, .dark .bg-white\/80, .dark .bg-white\/90 { background-color: rgb(23 32 51 / 0.9) !important; }
+.dark .bg-white, .dark .bg-white\/80, .dark .bg-white\/90 { background-color: var(--surface-raised) !important; }
 .dark .bg-gray-50, .dark .bg-gray-100, .dark .bg-\[\#fafafa\] { background-color: var(--surface-subtle) !important; }
-.dark .bg-gray-200 { background-color: #2a3850 !important; }
+.dark .bg-gray-200 { background-color: var(--border-subtle) !important; }
 .dark .border-gray-100, .dark .border-gray-200, .dark .border-gray-300 { border-color: var(--border-subtle) !important; }
 .dark .text-gray-900, .dark .text-gray-800, .dark .text-gray-700, .dark .text-brand-dark { color: var(--text-primary) !important; }
 .dark .text-gray-600, .dark .text-gray-500, .dark .text-gray-400, .dark .text-brand-gray { color: var(--text-secondary) !important; }
 .dark input, .dark textarea, .dark select { color: var(--text-primary); background-color: var(--surface-muted); border-color: var(--border-subtle); }
-.dark input::placeholder, .dark textarea::placeholder { color: #71809a; }
+.dark input::placeholder, .dark textarea::placeholder { color: #6f707c; }
 .dark .hover\:bg-gray-50:hover, .dark .hover\:bg-gray-100:hover { background-color: var(--surface-muted) !important; }
 .dark .hover\:text-brand-dark:hover { color: var(--text-primary) !important; }
-.dark .ring-gray-100 { --tw-ring-color: #2a3850 !important; }
+.dark .ring-gray-100 { --tw-ring-color: var(--border-subtle) !important; }
 .dark ::selection { color: #fff; background: var(--brand-orange); }
+
+/* Page backdrop: square grid with a red glow at the top. */
+body {
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 70% 35% at 50% 0, rgb(var(--accent-rgb) / 0.16), transparent),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+/* Let the backdrop show through full-page wrappers. */
+.min-h-screen.bg-gray-50, .min-h-screen.bg-gray-100, .min-h-screen.bg-\[\#fafafa\] { background-color: transparent !important; }
+.dark .bg-gray-900 { background-color: #0d0e11; }
+.dark .bg-orange-50, .dark .bg-orange-100, .dark .bg-red-50 { background-color: rgb(var(--accent-rgb) / 0.12) !important; }
+.dark .border-orange-100, .dark .border-orange-200, .dark .border-red-200 { border-color: rgb(var(--accent-rgb) / 0.35) !important; }
+/* Glossy buttons. */
+button.bg-orange-500, button.bg-orange-600, button.bg-brand-orange {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 6px 18px rgb(var(--accent-rgb) / 0.25);
+}
+:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }
+
+/* Glossy buttons: secondary first, then primary. */
+.create, .submit-button, .cancel-button, .btn-cancel, .btn-delete, .rrrr, button.rounded-xl, button.rounded-lg, button[type='submit'] {
+  border-radius: 8px !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 2px 8px rgb(0 0 0 / 0.3) !important;
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+.create, .submit-button, .btn-delete, button[type='submit'], button.bg-brand-orange, button.bg-orange-500, button[class*='color-brand-orange'] {
+  background: linear-gradient(#e5484d, #c62f36) !important;
+  border-color: #ff6363 !important;
+  color: #fff !important;
+}
+.create:hover, .submit-button:hover, .btn-delete:hover, button[type='submit']:hover, button.rounded-xl:hover {
+  filter: brightness(1.12);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 6px 20px rgb(var(--accent-rgb) / 0.35) !important;
+}
+button:disabled { opacity: 0.55; filter: none !important; }
+
+/* Panels (auth, hero, profile): sharp corners with small squares. */
+.bg-white.rounded-2xl { position: relative; border: 1px solid var(--border-subtle); border-radius: 6px !important; }
+.bg-white.rounded-2xl::before, .bg-white.rounded-2xl::after {
+  content: ""; position: absolute; width: 7px; height: 7px; border: 1px solid var(--brand-orange); z-index: 2; pointer-events: none;
+}
+.bg-white.rounded-2xl::before { top: 7px; left: 7px; }
+.bg-white.rounded-2xl::after { bottom: 7px; right: 7px; }
+input, textarea, select { border-radius: 8px !important; }
